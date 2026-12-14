@@ -7,7 +7,9 @@ export const checklistSections = [
       { type: "line", label: "Name(s) on the deed" },
       { type: "line", label: "Home address, city, ZIP code" },
       { type: "line", label: "County" },
-      { type: "line", label: "Best phone number and email" },
+      { type: "line", label: "Best phone number, email, and best time to call" },
+      { type: "line", label: "Date I started this checklist" },
+      { type: "line", label: "Application or case numbers as they are assigned" },
       { type: "line", label: "Number of people in the household" },
       { type: "check", label: "Homeowner" },
       { type: "check", label: "Renter" },
@@ -57,7 +59,7 @@ export const checklistSections = [
   {
     title: "Documents to gather",
     intro:
-      "Make one folder, paper or digital. Do not send originals. Ask each agency which items it actually needs before you share anything.",
+      "Make one folder, paper or digital. Do not send originals. Ask each agency which items it actually needs before you share anything. Never text or email a full Social Security number; ask for a secure portal or an in-person appointment.",
     fields: [
       { type: "check", label: "Photo ID for the applicant" },
       { type: "check", label: "Social Security cards or numbers for household members" },
@@ -106,6 +108,7 @@ export const checklistSections = [
       { type: "check", label: "No one asked me to sign over my deed or a power of attorney." },
       { type: "check", label: "No one asked for cash or a large upfront payment." },
       { type: "check", label: "I did not pay a fee to apply for a government benefit." },
+      { type: "check", label: "I asked how to submit documents securely." },
       { type: "check", label: "I have copies of every document I submitted." },
     ],
   },

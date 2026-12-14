@@ -13,6 +13,7 @@ export const programs = [
     name: "Weatherization Assistance Program (WAP)",
     category: "Weatherization",
     region: "United States, administered by state, territorial, and tribal offices",
+    funding: "Free to eligible households",
     summary:
       "A free energy-efficiency program for income-eligible households. An energy audit identifies the biggest problems, then a crew insulates, air-seals, repairs or replaces heating and cooling equipment, and fixes related health and safety hazards.",
     phone: null,
@@ -52,6 +53,7 @@ export const programs = [
     name: "Low Income Home Energy Assistance Program (LIHEAP)",
     category: "Energy assistance",
     region: "United States, administered by state and tribal offices",
+    funding: "Grant; no repayment",
     summary:
       "Federal money that helps eligible households pay heating and cooling bills, stop a shutoff, and get through an energy crisis. Many states also refer households to weatherization.",
     phone: "1-866-674-6327",
@@ -91,6 +93,7 @@ export const programs = [
     name: "Community Action Agencies (CSBG network)",
     category: "Navigation",
     region: "Local agencies serving nearly every U.S. county",
+    funding: "Varies by program",
     summary:
       "Local anti-poverty agencies that administer LIHEAP, weatherization, and other programs. One intake can connect a household to energy help, housing repair, food, and case management.",
     phone: null,
@@ -127,6 +130,7 @@ export const programs = [
     name: "USDA Section 504 Home Repair Loans and Grants",
     category: "Home repair",
     region: "Rural areas generally with populations of 20,000 or less",
+    funding: "Grant for homeowners age 62+; low-interest loan for others",
     summary:
       "Low-interest loans and grants for very-low-income rural homeowners to remove health and safety hazards, make the home accessible, and complete essential repairs. Homeowners age 62 and older may qualify for a grant they do not repay.",
     phone: "1-800-414-1226",
@@ -168,6 +172,7 @@ export const programs = [
     name: "CDBG Housing Rehabilitation and Emergency Repair",
     category: "Home repair",
     region: "Local cities and counties that receive Community Development Block Grant funds",
+    funding: "Varies; grant, deferred loan, or forgivable loan",
     summary:
       "Flexible federal funding that local governments use for owner-occupied housing rehabilitation, emergency repairs, accessibility, and code violations. The local program design, income limits, and application process vary widely.",
     phone: null,
@@ -207,6 +212,7 @@ export const programs = [
     name: "Habitat for Humanity Home Repair",
     category: "Home repair",
     region: "National network with local affiliates",
+    funding: "Varies; grant or affordable loan",
     summary:
       "Local Habitat affiliates repair and improve homes for income-qualified owners, often through Critical Home Repair, A Brush with Kindness, or Veterans Build. Some work is free; some is an affordable loan.",
     phone: "1-800-422-4828",
@@ -246,6 +252,7 @@ export const programs = [
     name: "Rebuilding Together",
     category: "Home repair",
     region: "National network with local affiliates",
+    funding: "Usually free to the homeowner",
     summary:
       "Nonprofit home repair and accessibility projects for low-income homeowners, with a focus on older adults, veterans, people with disabilities, and families with children. Work is done by volunteers and contractors.",
     phone: null,
@@ -285,6 +292,7 @@ export const programs = [
     name: "VA Specially Adapted Housing (SAH) and Special Housing Adaptation (SHA) Grants",
     category: "Veterans",
     region: "United States",
+    funding: "Grant; no repayment",
     summary:
       "Grants for veterans and service members with certain service-connected disabilities to buy, build, or modify a home so it is accessible and safe. SAH serves severe mobility impairments; SHA serves specific vision, hearing, respiratory, or mobility needs.",
     phone: "1-800-827-1000",
@@ -292,7 +300,7 @@ export const programs = [
     eligibility: [
       "The applicant is a veteran or service member with an eligible service-connected disability, or an eligible surviving spouse.",
       "SAH generally requires a severe mobility impairment, such as loss of both legs or certain severe burns.",
-      "SHA generally requires a specific disability affecting vision, hearing, respiration, or mobility.",
+      "SHA generally requires a specific disability affecting vision, respiration, burns, upper extremities, or balance.",
       "The home must be the applicant's primary residence.",
       "The veteran must have a VA disability rating or decision that supports the application.",
     ],
@@ -325,6 +333,7 @@ export const programs = [
     name: "VA Home Improvements and Structural Alterations (HISA) Grant",
     category: "Veterans",
     region: "United States",
+    funding: "Grant; no repayment",
     summary:
       "A grant for veterans who need to modify their home for access, safety, or independence because of a disability. The work must be medically necessary and approved before construction starts.",
     phone: "1-800-827-1000",
@@ -363,6 +372,7 @@ export const programs = [
     name: "HUD-VASH Housing Vouchers for Veterans",
     category: "Veterans",
     region: "United States, through local VA medical centers and public housing agencies",
+    funding: "Rental voucher; not a repair grant",
     summary:
       "Rental assistance and case management for veterans experiencing homelessness. A VA case manager works with a local public housing agency to provide a voucher and support services.",
     phone: "1-877-424-3838",
@@ -401,6 +411,7 @@ export const programs = [
     name: "HUD-Approved Housing Counseling",
     category: "Navigation",
     region: "United States",
+    funding: "Free or low-cost counseling",
     summary:
       "Free or low-cost counseling from HUD-approved agencies on foreclosure, renting, reverse mortgages, home buying, and housing scams. A good second opinion before signing a repair loan or deed change.",
     phone: "1-800-569-4287",
@@ -436,6 +447,7 @@ export const programs = [
     name: "Eldercare Locator and Area Agencies on Aging",
     category: "Senior services",
     region: "United States",
+    funding: "Free referral; local programs vary",
     summary:
       "A national referral line that connects older adults and caregivers to local Area Agencies on Aging. Local agencies can find senior repair, chore, transportation, legal, and caregiver programs that are not listed in national databases.",
     phone: "1-800-677-1116",
@@ -470,6 +482,7 @@ export const programs = [
     name: "Purple Heart Homes",
     category: "Veterans",
     region: "United States",
+    funding: "Varies; nonprofit project",
     summary:
       "A nonprofit that provides home modifications and repairs for veterans with service-connected injuries and aging veterans, with a focus on accessibility and independent living.",
     phone: null,
@@ -508,6 +521,7 @@ export const programs = [
     name: "Operation Homefront",
     category: "Veterans",
     region: "United States",
+    funding: "Varies; case-specific assistance",
     summary:
       "A nonprofit serving military families and post-9/11 veterans with critical financial assistance, housing programs, and referrals. Some cases include home repair or accessibility help.",
     phone: null,
@@ -545,6 +559,7 @@ export const programs = [
     name: "211 Referral Service",
     category: "Navigation",
     region: "United States and parts of Canada",
+    funding: "Free referral",
     summary:
       "A free phone and web referral service for housing, utilities, food, health, and other local needs. It is a starting point, not a funder, so ask for specific programs and waitlist information.",
     phone: "211",

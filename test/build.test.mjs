@@ -57,6 +57,7 @@ test("each program page has eligibility, documents, steps, and a working checkli
     assert.ok(html.includes("Documents to gather"));
     assert.ok(html.includes("How to apply"));
     assert.ok(html.includes("Good to know"));
+    assert.ok(html.includes(program.funding));
     assert.ok(html.includes("../checklist.html"));
     assert.ok(html.includes(program.lastVerified));
     assert.ok(html.includes(program.url));
@@ -83,6 +84,59 @@ test("the scam page lists every warning and the verification steps", async () =>
   const data = await import("../data/scams.mjs");
   for (const warning of data.scamWarnings) {
     assert.ok(html.includes(warning.title), `scam page is missing ${warning.title}`);
+  }
+});
+
+test("every program has a Markdown freebie and the freebies index links them", async () => {
+  const manifest = JSON.parse(await readSite("manifest.json"));
+  assert.equal(manifest.freebies.length, programs.length);
+  const index = await readFile(path.join(root, "freebies", "index.md"), "utf8");
+  for (const program of programs) {
+    const relativePath = `freebies/${program.id}.md`;
+    assert.ok(manifest.freebies.includes(relativePath));
+    const markdown = await readFile(path.join(root, relativePath), "utf8");
+    assert.ok(markdown.includes(`# ${program.name}`));
+    assert.ok(markdown.includes("## Who qualifies"));
+    assert.ok(markdown.includes("## Documents to gather"));
+    assert.ok(markdown.includes("## How to apply"));
+    assert.ok(markdown.includes("## Good to know"));
+    assert.ok(markdown.includes(program.funding));
+    assert.ok(markdown.includes(program.region));
+    assert.ok(index.includes(`(${program.id}.md)`), `freebies index is missing ${program.id}`);
+  }
+});
+
+test("local links in Markdown docs and freebies resolve", async () => {
+  const markdownFiles = [
+    ...(await readdir(path.join(root, "docs")))
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => path.join(root, "docs", file)),
+    ...(await readdir(path.join(root, "freebies")))
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => path.join(root, "freebies", file)),
+  ];
+  for (const file of markdownFiles) {
+    const text = await readFile(file, "utf8");
+    const pattern = /\[[^\]]+\]\(([^)\s]+)\)/g;
+    let match;
+    while ((match = pattern.exec(text)) !== null) {
+      const href = match[1];
+      if (/^(https?:|mailto:|tel:|#)/.test(href)) {
+        continue;
+      }
+      const clean = href.split("#")[0].split("?")[0];
+      if (clean === "") {
+        continue;
+      }
+      const target = path.resolve(path.dirname(file), clean);
+      let found = false;
+      try {
+        found = (await stat(target)).isFile();
+      } catch {
+        found = false;
+      }
+      assert.ok(found, `${path.relative(root, file)}: missing local link ${href}`);
+    }
   }
 });
 

@@ -39,6 +39,9 @@ test("README has a Usage section with copy-paste commands and credit", async () 
   assert.ok(readme.includes("npm run build"));
   assert.ok(readme.includes("python3 -m http.server 8080 --directory site"));
   assert.ok(readme.includes("http://localhost:8080"));
+  assert.ok(readme.includes("npm run check"));
+  assert.ok(readme.includes("freebies/"));
+  assert.ok(readme.includes("Free, low-cost, or a loan?"));
   assert.ok(readme.includes("Asdale Dynamics, LLC"));
   assert.match(readme, /^\|?.*MIT License/m);
 });

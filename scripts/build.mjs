@@ -9,6 +9,7 @@ import { renderMarkdown, extractTitle, escapeHtml } from "../lib/markdown.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = path.join(root, "site");
 const docsDir = path.join(root, "docs");
+const freebiesDir = path.join(root, "freebies");
 const siteTitle = "Free Home Repair & Weatherization Directory";
 const credit = "Asdale Dynamics, LLC";
 const reviewDate = programs
@@ -121,7 +122,7 @@ function programCard(program) {
   <div class="tag-row"><span class="badge">${escapeHtml(program.category)}</span></div>
   <h3><a class="card-link" href="./programs/${program.id}.html">${escapeHtml(program.name)}</a></h3>
   <p>${escapeHtml(program.summary)}</p>
-  <p class="disclaimer"><strong>Region:</strong> ${escapeHtml(program.region)}</p>
+  <p class="disclaimer"><strong>Region:</strong> ${escapeHtml(program.region)}<br><strong>Funding:</strong> ${escapeHtml(program.funding)}</p>
 </article>`;
 }
 
@@ -141,7 +142,7 @@ function renderIndex() {
   <section class="hero">
     <p class="eyebrow">Free directory &middot; United States</p>
     <h1>Find help for a leaky roof, unsafe steps, or a high energy bill.</h1>
-    <p class="lede">A plain-English directory of real weatherization, LIHEAP, minor-repair, Habitat, and veteran housing programs. Each entry explains who qualifies, which documents to gather, and how to apply. No account, no tracking, no cost.</p>
+    <p class="lede">A plain-English directory of real weatherization, LIHEAP, minor-repair, Habitat, and veteran housing programs. Each entry explains who qualifies, which documents to gather, how to apply, and whether the help is a grant or a loan. No account, no tracking, no cost.</p>
     <div class="callout callout-warning">
       <strong>If there is immediate danger</strong>
       <p>Call 911 for a gas smell, fire, downed power line, or a collapsing roof or ceiling. For a shutoff notice or no heat, call 211 and ask for LIHEAP crisis assistance.</p>
@@ -216,6 +217,7 @@ function renderProgramPage(program) {
 
   <dl class="meta">
     <div><dt>Region</dt><dd>${escapeHtml(program.region)}</dd></div>
+    <div><dt>Funding</dt><dd>${escapeHtml(program.funding)}</dd></div>
     <div><dt>Phone</dt><dd>${phone}</dd></div>
     <div><dt>Official website</dt><dd><a href="${escapeHtml(program.url)}" rel="noopener noreferrer">${escapeHtml(program.url)}</a></dd></div>
     <div><dt>Last reviewed</dt><dd>${escapeHtml(program.lastVerified)}</dd></div>
@@ -474,11 +476,99 @@ function renderGuideIndex(guides) {
   });
 }
 
+
+function markdownCell(value) {
+  return String(value).replace(/\|/g, "\\|");
+}
+
+function renderFreebieMarkdown(program) {
+  const phone = program.phone ?? "Use the online locator or call 211";
+  return `# ${program.name}
+
+**Category:** ${program.category}  
+**Region:** ${program.region}  
+**Funding:** ${program.funding}  
+**Phone:** ${phone}  
+**Official website:** <${program.url}>  
+**Last reviewed:** ${program.lastVerified}
+
+${program.summary}
+
+## Who qualifies
+
+${program.eligibility.map((item) => `- ${item}`).join("\n")}
+
+## Documents to gather
+
+${program.documents.map((item) => `- ${item}`).join("\n")}
+
+## How to apply
+
+${program.steps.map((item, index) => `${index + 1}. ${item}`).join("\n")}
+
+## Good to know
+
+${program.notes.map((item) => `- ${item}`).join("\n")}
+
+## Before you call
+
+- Ask whether the program is open and how long the waiting list is.
+- Ask whether the help is a grant, a loan, or a deferred loan, and whether a lien will be recorded.
+- Never pay a fee to apply for a government benefit.
+- Keep copies of every document and write down the name of each person you speak with.
+
+See the [printable intake checklist](../site/checklist.html) and the [scam warnings page](../site/scams.html).
+
+---
+
+Part of the Free Home Repair & Weatherization Directory by Asdale Dynamics, LLC. MIT License. Confirm current rules with the agency.
+`;
+}
+
+function renderFreebiesIndex() {
+  const rows = programs
+    .map(
+      (program) =>
+        `| [${program.name}](${program.id}.md) | ${markdownCell(program.category)} | ${markdownCell(program.funding)} | ${markdownCell(program.region)} |`,
+    )
+    .join("\n");
+  return `# Freebies Directory: Home Repair and Weatherization Help
+
+A plain-Markdown mirror of the program entries in the [Free Home Repair & Weatherization Directory](../README.md). Every entry names the region, funding type, eligibility, documents, and application steps. The same content is published as static HTML in [site/](../site/index.html).
+
+Some entries are free grants. Others are low-interest loans, deferred loans, or rental help. Read the funding line before you apply.
+
+## Start here
+
+- [Start Here: Find the Right Home Repair or Energy Program](../docs/01-getting-started.md)
+- [Weatherization and Energy Assistance in Plain English](../docs/02-weatherization-and-energy.md)
+- [Repairs, Habitat, and Veteran Housing Aid](../docs/03-repairs-habitat-and-veterans.md)
+- [Scam Warnings and Link Verification](../docs/04-scam-safety-and-verification.md)
+- [Printable intake checklist](../site/checklist.html)
+
+## All programs
+
+| Program | Category | Funding | Region |
+| --- | --- | --- | --- |
+${rows}
+
+## Keeping entries current
+
+Each entry has a last-reviewed date. After checking an official program page, update \`lastVerified\` in [data/programs.mjs](../data/programs.mjs), run \`npm run build\`, and run \`npm test\` and \`npm run verify:links\`. The build regenerates both this directory and the static site.
+
+---
+
+Content last reviewed: ${reviewDate}. Published by Asdale Dynamics, LLC under the MIT License.
+`;
+}
+
 async function main() {
   await rm(siteDir, { recursive: true, force: true });
+  await rm(freebiesDir, { recursive: true, force: true });
   await mkdir(path.join(siteDir, "assets"), { recursive: true });
   await mkdir(path.join(siteDir, "programs"), { recursive: true });
   await mkdir(path.join(siteDir, "guides"), { recursive: true });
+  await mkdir(freebiesDir, { recursive: true });
 
   const css = await readFile(path.join(root, "assets", "style.css"), "utf8");
   await writeFile(path.join(siteDir, "assets", "style.css"), css);
@@ -489,7 +579,9 @@ async function main() {
 
   for (const program of programs) {
     await writeFile(path.join(siteDir, "programs", `${program.id}.html`), renderProgramPage(program));
+    await writeFile(path.join(freebiesDir, `${program.id}.md`), renderFreebieMarkdown(program));
   }
+  await writeFile(path.join(freebiesDir, "index.md"), renderFreebiesIndex());
 
   const guides = await buildGuides();
   await writeFile(path.join(siteDir, "guides", "index.html"), renderGuideIndex(guides));
@@ -505,10 +597,21 @@ async function main() {
 
   await writeFile(
     path.join(siteDir, "manifest.json"),
-    `${JSON.stringify({ title: siteTitle, reviewDate, pages }, null, 2)}\n`,
+    `${JSON.stringify(
+      {
+        title: siteTitle,
+        reviewDate,
+        pages,
+        freebies: programs.map((program) => `freebies/${program.id}.md`),
+      },
+      null,
+      2,
+    )}\n`,
   );
 
-  console.log(`Built ${pages.length} pages for ${programs.length} programs and ${guides.length} guides.`);
+  console.log(
+    `Built ${pages.length} pages and ${programs.length} Markdown freebies for ${programs.length} programs and ${guides.length} guides.`,
+  );
 }
 
 main().catch((error) => {

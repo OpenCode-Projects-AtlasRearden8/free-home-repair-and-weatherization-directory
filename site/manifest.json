@@ -117,5 +117,22 @@
       "title": "Scam warnings",
       "kind": "scams"
     }
+  ],
+  "freebies": [
+    "freebies/weatherization-assistance-program.md",
+    "freebies/liheap.md",
+    "freebies/community-action-agencies.md",
+    "freebies/usda-section-504.md",
+    "freebies/cdbg-housing-rehabilitation.md",
+    "freebies/habitat-home-repair.md",
+    "freebies/rebuilding-together.md",
+    "freebies/va-sah-sha.md",
+    "freebies/va-hisa.md",
+    "freebies/hud-vash.md",
+    "freebies/hud-housing-counseling.md",
+    "freebies/eldercare-locator.md",
+    "freebies/purple-heart-homes.md",
+    "freebies/operation-homefront.md",
+    "freebies/211.md"
   ]
 }

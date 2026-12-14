@@ -21,6 +21,7 @@ test("every program has complete, non-empty fields", () => {
     assert.ok(program.name.length > 5, `${program.id} has a short name`);
     assert.ok(CATEGORIES.includes(program.category), `${program.id} has an unknown category`);
     assert.ok(program.region.length > 5, `${program.id} has a short region`);
+    assert.ok(program.funding.length > 3, `${program.id} has a short funding description`);
     assert.ok(program.summary.length >= 80, `${program.id} has a short summary`);
     assert.ok(program.phone === null || typeof program.phone === "string", `${program.id} has an invalid phone`);
     assert.ok(program.phone === null || program.phone.length > 0, `${program.id} has an empty phone`);

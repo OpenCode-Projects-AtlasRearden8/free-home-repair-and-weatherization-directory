@@ -118,7 +118,7 @@ Veterans have several options that are not available to the general public. The 
 
 ### VA Specially Adapted Housing (SAH) and Special Housing Adaptation (SHA)
 
-These are grants for veterans and service members with certain service-connected disabilities to buy, build, or modify a home. SAH generally serves severe mobility impairments. SHA generally serves specific vision, hearing, respiratory, or mobility needs. The home must be the primary residence.
+These are grants for veterans and service members with certain service-connected disabilities to buy, build, or modify a home. SAH generally serves severe mobility impairments. SHA generally serves specific vision, respiratory, burn, upper-extremity, or balance needs. The home must be the primary residence.
 
 The veteran needs a VA disability decision that supports the application. The process includes VA Form 26-4555, plans, contractor estimates, and a VA inspection. The grant amounts are adjusted annually, and there are lifetime use limits. Ask the VA regional loan center for the current figures.
 

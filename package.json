@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
+    "check": "npm test && npm run build && npm run verify:links",
     "verify:links": "node scripts/verify-links.mjs",
     "verify:links:online": "node scripts/verify-links.mjs --online",
     "serve": "python3 -m http.server 8080 --directory site"
