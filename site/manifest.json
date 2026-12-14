@@ -1,0 +1,121 @@
+{
+  "title": "Free Home Repair & Weatherization Directory",
+  "reviewDate": "2026-12-14",
+  "pages": [
+    {
+      "path": "checklist.html",
+      "title": "Printable intake checklist",
+      "kind": "checklist"
+    },
+    {
+      "path": "guides/01-getting-started.html",
+      "title": "Start Here: Find the Right Home Repair or Energy Program",
+      "kind": "guide"
+    },
+    {
+      "path": "guides/02-weatherization-and-energy.html",
+      "title": "Weatherization and Energy Assistance in Plain English",
+      "kind": "guide"
+    },
+    {
+      "path": "guides/03-repairs-habitat-and-veterans.html",
+      "title": "Repairs, Habitat, and Veteran Housing Aid",
+      "kind": "guide"
+    },
+    {
+      "path": "guides/04-scam-safety-and-verification.html",
+      "title": "Scam Warnings and Link Verification",
+      "kind": "guide"
+    },
+    {
+      "path": "guides/index.html",
+      "title": "Guides",
+      "kind": "guide-index"
+    },
+    {
+      "path": "index.html",
+      "title": "Home",
+      "kind": "home"
+    },
+    {
+      "path": "programs/211.html",
+      "title": "211 Referral Service",
+      "kind": "program"
+    },
+    {
+      "path": "programs/cdbg-housing-rehabilitation.html",
+      "title": "CDBG Housing Rehabilitation and Emergency Repair",
+      "kind": "program"
+    },
+    {
+      "path": "programs/community-action-agencies.html",
+      "title": "Community Action Agencies (CSBG network)",
+      "kind": "program"
+    },
+    {
+      "path": "programs/eldercare-locator.html",
+      "title": "Eldercare Locator and Area Agencies on Aging",
+      "kind": "program"
+    },
+    {
+      "path": "programs/habitat-home-repair.html",
+      "title": "Habitat for Humanity Home Repair",
+      "kind": "program"
+    },
+    {
+      "path": "programs/hud-housing-counseling.html",
+      "title": "HUD-Approved Housing Counseling",
+      "kind": "program"
+    },
+    {
+      "path": "programs/hud-vash.html",
+      "title": "HUD-VASH Housing Vouchers for Veterans",
+      "kind": "program"
+    },
+    {
+      "path": "programs/liheap.html",
+      "title": "Low Income Home Energy Assistance Program (LIHEAP)",
+      "kind": "program"
+    },
+    {
+      "path": "programs/operation-homefront.html",
+      "title": "Operation Homefront",
+      "kind": "program"
+    },
+    {
+      "path": "programs/purple-heart-homes.html",
+      "title": "Purple Heart Homes",
+      "kind": "program"
+    },
+    {
+      "path": "programs/rebuilding-together.html",
+      "title": "Rebuilding Together",
+      "kind": "program"
+    },
+    {
+      "path": "programs/usda-section-504.html",
+      "title": "USDA Section 504 Home Repair Loans and Grants",
+      "kind": "program"
+    },
+    {
+      "path": "programs/va-hisa.html",
+      "title": "VA Home Improvements and Structural Alterations (HISA) Grant",
+      "kind": "program"
+    },
+    {
+      "path": "programs/va-sah-sha.html",
+      "title": "VA Specially Adapted Housing (SAH) and Special Housing Adaptation (SHA) Grants",
+      "kind": "program"
+    },
+    {
+      "path": "programs/weatherization-assistance-program.html",
+      "title": "Weatherization Assistance Program (WAP)",
+      "kind": "program"
+    },
+    {
+      "path": "scams.html",
+      "title": "Scam warnings",
+      "kind": "scams"
+    }
+  ]
+}

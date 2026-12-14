@@ -1,0 +1,19 @@
+{
+  "name": "free-home-repair-and-weatherization-directory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free, local-first directory of home repair, weatherization, LIHEAP, Habitat, and veteran housing programs for low-income homeowners, older adults, and veterans.",
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "verify:links": "node scripts/verify-links.mjs",
+    "verify:links:online": "node scripts/verify-links.mjs --online",
+    "serve": "python3 -m http.server 8080 --directory site"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

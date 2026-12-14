@@ -1,0 +1,6 @@
+Problem: A 74-year-old widow in Fort Wayne, Indiana, living on about $1,450 a month in Social Security owns a small house with a roof leak over her bedroom and two rotten porch steps, but she cannot afford the $8,000 to $15,000 repair and has no idea which program pays for what.
+Who: Low-income homeowners age 60 and older, veterans, and families under roughly 200% of the federal poverty line who own a home that needs an energy, safety, or accessibility repair.
+Today: They call 211, ask a church, or search state websites, then spend weeks being transferred between LIHEAP, weatherization, city rehab, and veteran offices; many give up or hire the first contractor who knocks.
+Alternatives: 211.org and state LIHEAP pages are searchable but fragmented and rarely explain documents, eligibility, or the order to apply; Benefits.gov and USA.gov screen for general benefits but are not home-repair-specific and offer no printable intake sheet or scam screening.
+Why this wins: One offline-browsable directory organizes real programs by repair type and region, spells out eligibility, documents, and application steps, and pairs every entry with a printable intake checklist, scam warnings, and a repeatable link-verification routine.
+VERDICT: BUILD

@@ -1,0 +1,121 @@
+export const checklistSections = [
+  {
+    title: "Household snapshot",
+    intro:
+      "Fill this out before you call. The same answers work for most energy, repair, and veteran programs.",
+    fields: [
+      { type: "line", label: "Name(s) on the deed" },
+      { type: "line", label: "Home address, city, ZIP code" },
+      { type: "line", label: "County" },
+      { type: "line", label: "Best phone number and email" },
+      { type: "line", label: "Number of people in the household" },
+      { type: "check", label: "Homeowner" },
+      { type: "check", label: "Renter" },
+      { type: "check", label: "Someone in the home is age 60 or older" },
+      { type: "check", label: "Someone in the home is a veteran" },
+      { type: "check", label: "Someone in the home has a disability" },
+      { type: "check", label: "There is a child under age 6 in the home" },
+    ],
+  },
+  {
+    title: "Income and benefits",
+    intro:
+      "Most programs use the last 30 to 90 days of income or last year's tax return. Write down the source and the monthly amount before you gather papers.",
+    fields: [
+      { type: "line", label: "Social Security or SSI, monthly" },
+      { type: "line", label: "Pension or retirement, monthly" },
+      { type: "line", label: "Wages or self-employment, monthly" },
+      { type: "line", label: "VA disability or pension, monthly" },
+      { type: "line", label: "Other income, monthly" },
+      { type: "line", label: "Total household income, monthly" },
+      { type: "check", label: "SNAP" },
+      { type: "check", label: "Medicaid or Medicare Savings Program" },
+      { type: "check", label: "LIHEAP in the past 12 months" },
+      { type: "check", label: "Weatherization in the past 12 months" },
+    ],
+  },
+  {
+    title: "The repair or energy problem",
+    intro:
+      "Be specific. A program that cannot fix a roof may still fix the heating system, the steps, or the electric bill.",
+    fields: [
+      { type: "check", label: "Roof leak or missing shingles" },
+      { type: "check", label: "Ceiling or wall water damage" },
+      { type: "check", label: "Unsafe or rotten steps, porch, or railing" },
+      { type: "check", label: "No heat or unreliable furnace" },
+      { type: "check", label: "High energy bill or drafty rooms" },
+      { type: "check", label: "Mold, moisture, or ventilation problem" },
+      { type: "check", label: "Broken water heater, plumbing, or sewer" },
+      { type: "check", label: "Wheelchair ramp or bathroom accessibility" },
+      { type: "check", label: "Electrical hazard or exposed wiring" },
+      { type: "check", label: "Other" },
+      { type: "line", label: "When did the problem start, and is it getting worse?" },
+      { type: "line", label: "Is any part of the home unsafe to use right now?" },
+      { type: "line", label: "Has a contractor inspected it? What did they say?" },
+    ],
+  },
+  {
+    title: "Documents to gather",
+    intro:
+      "Make one folder, paper or digital. Do not send originals. Ask each agency which items it actually needs before you share anything.",
+    fields: [
+      { type: "check", label: "Photo ID for the applicant" },
+      { type: "check", label: "Social Security cards or numbers for household members" },
+      { type: "check", label: "Proof of address" },
+      { type: "check", label: "Proof of income for all household members" },
+      { type: "check", label: "Recent electric and gas bills" },
+      { type: "check", label: "Shutoff notice or past-due notice" },
+      { type: "check", label: "Deed or proof of home ownership" },
+      { type: "check", label: "Mortgage statement" },
+      { type: "check", label: "Property tax bill" },
+      { type: "check", label: "Homeowner's insurance policy" },
+      { type: "check", label: "DD-214 or VA benefit letter" },
+      { type: "check", label: "Disability or medical need documentation" },
+      { type: "check", label: "Contractor estimates and photos" },
+      { type: "check", label: "Any denial letter or prior application" },
+    ],
+  },
+  {
+    title: "Questions to ask every agency",
+    intro:
+      "Write the answers down. If an answer is vague, ask for it in writing or ask to speak with a supervisor.",
+    fields: [
+      { type: "check", label: "Does this program fund the repair I actually need?" },
+      { type: "check", label: "What is the income limit, and how is it calculated?" },
+      { type: "check", label: "Is the help a grant, a loan, or a deferred loan?" },
+      { type: "check", label: "Will a lien be placed on my home?" },
+      { type: "check", label: "Is there a waiting list? How long is it right now?" },
+      { type: "check", label: "Which documents do you need from me?" },
+      { type: "check", label: "Who inspects the home, and when?" },
+      { type: "check", label: "Can I choose my own licensed contractor?" },
+      { type: "check", label: "What work is excluded?" },
+      { type: "check", label: "What happens if I sell or refinance?" },
+      { type: "check", label: "How do I appeal a denial?" },
+    ],
+  },
+  {
+    title: "Safety and scam check",
+    intro:
+      "Stop and verify before you sign, pay, or share identity documents.",
+    fields: [
+      { type: "check", label: "I looked up the program on its official website." },
+      { type: "check", label: "I called the agency using a number from the official site." },
+      { type: "check", label: "The contractor's license number checks out." },
+      { type: "check", label: "The contractor's insurance is active." },
+      { type: "check", label: "I have a written scope of work and payment schedule." },
+      { type: "check", label: "No one asked me to sign over my deed or a power of attorney." },
+      { type: "check", label: "No one asked for cash or a large upfront payment." },
+      { type: "check", label: "I did not pay a fee to apply for a government benefit." },
+      { type: "check", label: "I have copies of every document I submitted." },
+    ],
+  },
+];
+
+export const callLogColumns = [
+  "Date",
+  "Agency or person",
+  "Phone",
+  "What they said",
+  "Next step",
+  "Deadline",
+];
